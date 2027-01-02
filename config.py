@@ -15,4 +15,4 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 
 # Application settings
 DEBUG = os.environ.get('FLASK_DEBUG', 'False').lower() in ('true', '1', 't')
-APP_TITLE = 'Sankranthi & Pongal Greetings'
+APP_TITLE = 'Pongalo Pongal Greetings'

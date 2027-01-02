@@ -13,13 +13,12 @@ def client():
 def test_home_page(client):
     response = client.get('/')
     assert response.status_code == 200
-    assert b'Sankranthi Subhakankshalu!' in response.data
+    assert b'Pongalo Pongal!' in response.data
 
 
 @patch('main.save_greeting_to_gcs')
-def test_personalized_tenglish_greeting(mock_save_gcs, client):
+def test_personalized_greeting(mock_save_gcs, client):
     response = client.post('/', data={'name': 'Anupam'})
     assert response.status_code == 200
-    assert b'Happy Sankranthi &amp; Pongal, Anupam!' in response.data
-    assert b'Anupam' in response.data
+    assert b'Happy Pongal, Anupam!' in response.data
     mock_save_gcs.assert_called_once()
